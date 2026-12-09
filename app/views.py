@@ -28,11 +28,17 @@ from .ml_models.predict import predict_loan
 from .models import LoanForm
 
 
+from pathlib import Path
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+FONTS_DIR = Path(__file__).resolve().parent / "fonts"
+
 pdfmetrics.registerFont(
-    TTFont("LoanArial", "C:/Windows/Fonts/arial.ttf")
+    TTFont("LoanArial", str(FONTS_DIR / "arial.ttf"))
 )
 pdfmetrics.registerFont(
-    TTFont("LoanArial-Bold", "C:/Windows/Fonts/arialbd.ttf")
+    TTFont("LoanArial-Bold", str(FONTS_DIR / "arialbd.ttf"))
 )
 pdfmetrics.registerFontFamily(
     "LoanArial",
