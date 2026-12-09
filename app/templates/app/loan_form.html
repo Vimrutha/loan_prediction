@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="app-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <div class="app-main">
+            {% include "app/navbar.html" %}
+
+            <main class="page-content">
+                <header class="page-header">
+                    <p class="home-kicker">LOAN SERVICES</p>
+                    <h1>Loan Application</h1>
+                    <p>Enter your details to receive a model-based eligibility estimate.</p>
+                </header>
+
+                {% if loan %}
+                    <section class="prediction-card">
+                        <div class="prediction-heading">
+                            <div>
+                                <p class="home-kicker">APPLICATION RESULT</p>
+                                <h2>{{ loan.result }}</h2>
+                            </div>
+                            <span class="status-pill status-{{ loan.result|lower }}">
+                                {{ loan.result }}
+                            </span>
+                        </div>
+
+                        <p>
+                            Eligibility estimate:
+                            <strong>{{ loan.probability|floatformat:2 }}%</strong>
+                        </p>
+
+                        {% if loan.reason_for_rejection %}
+                            <h3>Reason</h3>
+                            <div class="reason-box">
+                                <p>{{ loan.reason_for_rejection|linebreaksbr }}</p>
+                            </div>
+                        {% endif %}
+
+                        {% if loan.genai_recommendations %}
+                            <h3>Recommendations</h3>
+                            <div class="reason-box">
+                                <p>{{ loan.genai_recommendations|linebreaks }}</p>
+                            </div>
+                        {% endif %}
+                    </section>
+                {% endif %}
+
+                <section class="form-card">
+                    <h2>Applicant details</h2>
+
+                    <form method="post" class="application-form">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit">Submit application</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

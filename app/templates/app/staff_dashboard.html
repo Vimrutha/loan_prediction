@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <main class="app-main staff-dashboard">
+            <header class="staff-dashboard-header">
+                <p class="home-kicker">STAFF WORKSPACE</p>
+                <h1>Application overview</h1>
+                <p>Review loan applications and track their current status.</p>
+            </header>
+
+            <section class="staff-stats" aria-label="Application summary">
+                <article class="staff-stat-card">
+                    <span>Total applications</span>
+                    <strong>{{ total_applications }}</strong>
+                </article>
+
+                <article class="staff-stat-card">
+                    <span>New reviews</span>
+                    <strong>{{ new_count }}</strong>
+                </article>
+
+                <article class="staff-stat-card">
+                    <span>In review</span>
+                    <strong>{{ in_review_count }}</strong>
+                </article>
+
+                <article class="staff-stat-card">
+                    <span>Reviewed</span>
+                    <strong>{{ reviewed_count }}</strong>
+                </article>
+
+                <article class="staff-stat-card">
+                    <span>Approved</span>
+                    <strong>{{ approved_count }}</strong>
+                </article>
+
+                <article class="staff-stat-card">
+                    <span>Rejected</span>
+                    <strong>{{ rejected_count }}</strong>
+                </article>
+            </section>
+
+            <section class="staff-applications">
+                <div class="staff-section-heading">
+                    <div>
+                        <h2>Recent applications</h2>
+                        <p>The latest 10 submitted applications.</p>
+                    </div>
+                </div>
+
+                {% if recent_applications %}
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>Application</th>
+                                    <th>Applicant</th>
+                                    <th>Submitted</th>
+                                    <th>Loan amount</th>
+                                    <th>Prediction</th>
+                                    <th>Review status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for application in recent_applications %}
+                                    <tr>
+                                        <td>{{ application.id }}</td>
+                                        <td>{{ application.user.username|default:"Guest" }}</td>
+                                        <td>{{ application.created_at|date:"M j, Y" }}</td>
+                                        <td>₹{{ application.loan_amount|floatformat:2 }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ application.result|slugify }}">
+                                                {{ application.result }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="status-pill status-{{ application.review_status|slugify }}">
+                                                {{ application.review_status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="staff-empty-state">
+                        There are no applications to display yet.
+                    </p>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <main class="app-main profile-page">
+            <header class="profile-header">
+                <div class="profile-avatar">
+                    {{ user.username|slice:":1"|upper }}
+                </div>
+
+                <div>
+                    <p class="profile-eyebrow">ACCOUNT OVERVIEW</p>
+                    <h1>{{ user.username }}</h1>
+                    <p class="profile-subtitle">
+                        Member since {{ user.date_joined|date:"F Y" }}
+                    </p>
+                </div>
+            </header>
+
+            <section class="profile-stats" aria-label="Application summary">
+                <article class="profile-stat-card">
+                    <span>Total applications</span>
+                    <strong>{{ total_applications }}</strong>
+                </article>
+
+                <article class="profile-stat-card">
+                    <span>Approved</span>
+                    <strong>{{ approved_count }}</strong>
+                </article>
+
+                <article class="profile-stat-card">
+                    <span>Rejected</span>
+                    <strong>{{ rejected_count }}</strong>
+                </article>
+
+                <article class="profile-stat-card">
+                    <span>Pending</span>
+                    <strong>{{ pending_count }}</strong>
+                </article>
+            </section>
+
+            <section class="profile-history">
+                <div class="profile-section-heading">
+                    <div>
+                        <p class="profile-eyebrow">YOUR RECORDS</p>
+                        <h2>Application history</h2>
+                    </div>
+                    <span>{{ total_applications }} total</span>
+                </div>
+
+                {% if applications %}
+                    <div class="profile-table-wrap">
+                        <table class="profile-table">
+                            <thead>
+                                <tr>
+                                    <th>Application</th>
+                                    <th>Date submitted</th>
+                                    <th>Loan amount</th>
+                                    <th>Tenure</th>
+                                    <th>Eligibility estimate</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for application in applications %}
+                                    <tr>
+                                        <td>{{ application.id }}</td>
+                                        <td>{{ application.created_at|date:"M j, Y" }}</td>
+                                        <td>₹{{ application.loan_amount|floatformat:2 }}</td>
+                                        <td>{{ application.loan_term_months }} months</td>
+                                        <td>
+                                            {% if application.probability != None %}
+                                                {{ application.probability|floatformat:2 }}%
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="profile-status status-{{ application.result|slugify }}">
+                                                {{ application.result }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a
+                                                class="profile-download-link"
+                                                href="{% url 'download-application-summary' application.id %}"
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                View PDF
+                                            </a>
+
+                                            <a
+                                                class="profile-download-link"
+                                                href="{% url 'download-application-summary' application.id %}?download=1"
+                                            >
+                                                Download PDF
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="profile-empty-state">
+                        <h3>No applications yet</h3>
+                        <p>Your submitted loan applications will appear here.</p>
+                        <a href="{% url 'loan-application' %}">Start an application</a>
+                    </div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<aside class="app-sidebar">
+    <a class="sidebar-brand" href="{% url 'home' %}">
+        <span class="brand-mark">L</span>
+        <span class="sidebar-brand-name">
+            Loan Assistant
+            <small>FINANCE PORTAL</small>
+        </span>
+    </a>
+
+    <p class="sidebar-section-label">WORKSPACE</p>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if not user.is_staff %}
+            <a href="{% url 'loan-application' %}">Loan Application</a>
+        {% endif %}
+
+        <a href="{% url 'emi-calculator' %}">EMI Calculator</a>
+
+        {% if user.is_authenticated and not user.is_staff %}
+            <a href="{% url 'profile' %}">My Profile</a>
+        {% endif %}
+
+        {% if user.is_staff %}
+            <a href="{% url 'staff-dashboard' %}">Staff Dashboard</a>
+        {% endif %}
+
+        {% if user.is_superuser %}
+            <a href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-account">
+        {% if user.is_authenticated %}
+            <div class="sidebar-user">
+                <span class="sidebar-avatar">
+                    {{ user.username|slice:":1"|upper }}
+                </span>
+                <span class="sidebar-username">{{ user.username }}</span>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="sidebar-logout" type="submit">Log out</button>
+            </form>
+        {% else %}
+            <a class="sidebar-login" href="{% url 'login' %}">Log in</a>
+            <a class="sidebar-register" href="{% url 'register' %}">
+                Create account
+            </a>
+        {% endif %}
+    </div>
+</aside>

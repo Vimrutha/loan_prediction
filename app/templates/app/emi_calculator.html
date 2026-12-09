@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <main class="app-main">
+            <header class="home-header">
+                <p class="home-kicker">REPAYMENT PLANNING</p>
+                <h1>EMI Calculator</h1>
+                <p>Estimate your monthly loan repayment.</p>
+            </header>
+
+            <section class="emi-calculator-card">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Calculate EMI</button>
+                </form>
+
+                {% if emi is not None %}
+                    <div class="emi-result">
+                        <h2>Estimated monthly EMI</h2>
+                        <p>₹{{ emi|floatformat:2 }}</p>
+                    </div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

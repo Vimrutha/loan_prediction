@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <div class="app-main">
+            <header class="home-header">
+                <p class="home-kicker">LOAN APPLICATION PORTAL</p>
+                <h1>Welcome to Loan Assistant</h1>
+                <p>Check an eligibility estimate or calculate your monthly EMI.</p>
+            </header>
+
+            <main class="home-content">
+                <section class="home-cards">
+                    <a class="home-card" href="{% url 'loan-application' %}">
+                        <span class="home-icon">📄</span>
+                        <h2>Loan Application</h2>
+                        <p>
+                            Enter applicant and loan details to receive a
+                            model estimate.
+                        </p>
+                        <span class="home-card-link">Start application →</span>
+                    </a>
+
+                    <a class="home-card" href="{% url 'emi-calculator' %}">
+                        <span class="home-icon">🧮</span>
+                        <h2>EMI Calculator</h2>
+                        <p>
+                            Estimate the monthly payment using principal,
+                            interest rate, and tenure.
+                        </p>
+                        <span class="home-card-link">Calculate EMI →</span>
+                    </a>
+                </section>
+
+                <p class="home-note">
+                    Loan eligibility results are model estimates, not a bank’s
+                    final decision. EMI results are estimates and may not
+                    include fees or other charges.
+                </p>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

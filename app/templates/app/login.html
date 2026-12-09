@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ role_title }} | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <main class="app-main">
+            <section class="auth-card">
+                <p class="home-kicker">SECURE ACCOUNT ACCESS</p>
+                <h1>{{ role_title }}</h1>
+                <p>Enter the username and password for this account.</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Log in</button>
+                </form>
+
+                <p>
+                    Choose a different account type?
+                    <a href="{% url 'login' %}">Back to login options</a>
+                </p>
+
+                {% if role_title == "User Login" %}
+                    <p>
+                        Don’t have an account?
+                        <a href="{% url 'register' %}">Create an account</a>
+                    </p>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

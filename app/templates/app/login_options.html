@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Login | Loan Assistant</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+
+    <style>
+        .app-main.role-login-page {
+            box-sizing: border-box;
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 48px clamp(20px, 4vw, 56px);
+        }
+
+        .role-login-header {
+            margin-bottom: 28px;
+        }
+
+        .role-login-header h1 {
+            margin: 0 0 8px;
+            color: #123b5d;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+        }
+
+        .role-login-header > p:last-child {
+            margin: 0;
+            color: #607286;
+            line-height: 1.6;
+        }
+
+        .role-login-cards {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            align-items: stretch;
+            gap: 22px;
+        }
+
+        .role-login-card {
+            box-sizing: border-box;
+            display: flex !important;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 260px;
+            padding: 28px;
+            background: #ffffff;
+            border: 1px solid #e1e8ef;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(20, 45, 70, 0.07);
+            color: #26384a;
+            text-decoration: none;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .role-login-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(20, 45, 70, 0.12);
+        }
+
+        .role-login-mark {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            margin-bottom: 20px;
+            background: #eaf0f8;
+            border-radius: 13px;
+            color: #123b5d;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .role-login-mark-staff {
+            background: #e4f3f0;
+            color: #176b75;
+        }
+
+        .role-login-mark-admin {
+            background: #fff3df;
+            color: #9a6415;
+        }
+
+        .role-login-card h2 {
+            margin: 0 0 10px;
+            color: #123b5d;
+            font-size: 1.2rem;
+        }
+
+        .role-login-card p {
+            margin: 0;
+            color: #607286;
+            line-height: 1.65;
+        }
+
+        .role-login-link {
+            display: block;
+            margin-top: auto;
+            padding-top: 22px;
+            color: #176b75;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .role-login-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app-main.role-login-page {
+                padding: 28px 16px;
+            }
+
+            .role-login-cards {
+                grid-template-columns: 1fr !important;
+            }
+
+            .role-login-card {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body class="home-page">
+    <div class="app-layout">
+        {% include "app/sidebar.html" %}
+
+        <main class="app-main role-login-page">
+            <header class="role-login-header">
+                <p class="home-kicker">SECURE ACCOUNT ACCESS</p>
+                <h1>Choose your login</h1>
+                <p>Select the account type you use to access Loan Assistant.</p>
+            </header>
+
+            <section class="role-login-cards">
+                <a class="role-login-card" href="{% url 'role-login' 'user' %}">
+                    <span class="role-login-mark">U</span>
+                    <h2>User Login</h2>
+                    <p>Access your loan application and personal profile.</p>
+                    <span class="role-login-link">Continue as user →</span>
+                </a>
+
+                <a class="role-login-card" href="{% url 'role-login' 'staff' %}">
+                    <span class="role-login-mark role-login-mark-staff">S</span>
+                    <h2>Staff Login</h2>
+                    <p>Review applications and open the staff workspace.</p>
+                    <span class="role-login-link">Continue as staff →</span>
+                </a>
+
+                <a class="role-login-card" href="{% url 'role-login' 'admin' %}">
+                    <span class="role-login-mark role-login-mark-admin">A</span>
+                    <h2>Admin Login</h2>
+                    <p>Manage the site through Django administration.</p>
+                    <span class="role-login-link">Continue as admin →</span>
+                </a>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
