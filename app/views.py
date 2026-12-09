@@ -249,10 +249,10 @@ def download_application_summary(request, application_id):
     )
 
     styles = getSampleStyleSheet()
-    styles["BodyText"].fontName = "Helvetica"
-    styles["Title"].fontName = "Helvetica-Bold"
+    styles["BodyText"].fontName = "LoanArial"
+    styles["Title"].fontName = "LoanArial-Bold"
     styles["Title"].textColor = colors.HexColor("#123b5d")
-    styles["Heading2"].fontName = "Helvetica-Bold"
+    styles["Heading2"].fontName = "LoanArial-Bold"
     styles["Heading2"].textColor = colors.HexColor("#176b75")
 
     story = [

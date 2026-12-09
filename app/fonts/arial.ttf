@@ -1,0 +1,6 @@
+from pathlib import Path
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+FONT_PATH = Path(__file__).resolve().parent / "fonts" / "arial.ttf"
+pdfmetrics.registerFont(TTFont("LoanArial", str(FONT_PATH)))
