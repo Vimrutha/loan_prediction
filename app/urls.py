@@ -10,7 +10,7 @@ urlpatterns = [
     path("emi-calculator/", views.emi_calculator, name="emi-calculator"),
     path("register/", views.register, name="register"),
 
-    path("login/", views.login_options, name="login"),
+    path("", views.login_options, name="login"),
     path("login/<str:role>/", views.role_login, name="role-login"),
 
     path(
