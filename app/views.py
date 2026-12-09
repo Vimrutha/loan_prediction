@@ -35,10 +35,10 @@ from reportlab.pdfbase.ttfonts import TTFont
 FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 
 pdfmetrics.registerFont(
-    TTFont("LoanArial", str(FONTS_DIR / "arial.ttf"))
+    TTFont("LoanArial", str(FONTS_DIR / "DejaVuSans.ttf"))
 )
 pdfmetrics.registerFont(
-    TTFont("LoanArial-Bold", str(FONTS_DIR / "arialbd.ttf"))
+    TTFont("LoanArial-Bold", str(FONTS_DIR / "DejaVuSans-Bold.ttf"))
 )
 pdfmetrics.registerFontFamily(
     "LoanArial",
