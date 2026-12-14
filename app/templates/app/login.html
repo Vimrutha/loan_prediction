@@ -47,6 +47,7 @@
             </a>
         </section>
         <form method="post" action="{% url 'temporary-admin-setup' %}">
+            {% csrf_token %}
             <button>super user</button>
         </form>
     </main>

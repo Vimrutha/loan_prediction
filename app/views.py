@@ -477,19 +477,24 @@ def temporary_create_superuser(request):
     # Keep this disabled except for the brief period you need it.
     if os.environ.get("ENABLE_BOOTSTRAP_ADMIN") != "1":
         return HttpResponseForbidden("Disabled")
+    
+    # supplied_token = request.POST.get("bootstrap_token", "")
+    # expected_token = os.environ.get("ADMIN_BOOTSTRAP_TOKEN", "")
 
-    expected_token = os.environ.get("ADMIN_BOOTSTRAP_TOKEN", "")
-    supplied_token = request.headers.get("X-Admin-Bootstrap-Token", "")
+    # if not expected_token or not hmac.compare_digest(supplied_token, expected_token):
+    #     return HttpResponseForbidden("Forbidden")
 
-    if not expected_token or not hmac.compare_digest(supplied_token, expected_token):
-        return HttpResponseForbidden("Forbidden")
+    
+    
 
+    
+    if request.method == "POST":
     # username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "")
-    username = "Vimu"
+        username = "Vimu"
     # email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "")
-    email = "vimrutha7105@gmail.com"
+        email = "vimrutha7105@gmail.com"
     # password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
-    password = "Vimu@1907"
+        password = "Vimu@1907"
 
     if not username or not password:
         return HttpResponse("Missing username or password environment variable.", status=500)
