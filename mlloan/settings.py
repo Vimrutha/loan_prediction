@@ -130,6 +130,6 @@ MAILERS = {
 }
 
 
-LOGIN_URL = "/app/login/"
-LOGIN_REDIRECT_URL = "/app/"
-LOGOUT_REDIRECT_URL = "/app/"
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"

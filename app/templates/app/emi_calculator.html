@@ -6,33 +6,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMI Calculator | Loan Assistant</title>
     <link rel="stylesheet" href="{% static 'app/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/home.css' %}">
+    <link rel="stylesheet" href="{% static 'app/emi.css' %}">
 </head>
-<body class="home-page">
-    <div class="app-layout">
-        {% include "app/sidebar.html" %}
+<body class="emi-page">
 
-        <main class="app-main">
-            <header class="home-header">
-                <p class="home-kicker">REPAYMENT PLANNING</p>
-                <h1>EMI Calculator</h1>
-                <p>Estimate your monthly loan repayment.</p>
-            </header>
+    {% include "app/navbar.html" %}
 
-            <section class="emi-calculator-card">
-                <form method="post">
+    <main class="emi-main">
+        <header class="emi-page-header">
+            <p class="home-kicker">REPAYMENT PLANNER</p>
+            <h1>EMI Calculator</h1>
+            <p>
+                Estimate your monthly loan payment using the principal,
+                interest rate, and tenure.
+            </p>
+        </header>
+
+        <div class="emi-content-grid">
+            <section class="emi-form-card">
+                <h2>Enter loan details</h2>
+
+                <form method="post" class="emi-form">
                     {% csrf_token %}
                     {{ form.as_p }}
-                    <button type="submit">Calculate EMI</button>
+                    <button class="landing-button landing-button-primary" type="submit">
+                        Calculate EMI
+                    </button>
                 </form>
+            </section>
 
-                {% if emi is not None %}
-                    <div class="emi-result">
-                        <h2>Estimated monthly EMI</h2>
-                        <p>₹{{ emi|floatformat:2 }}</p>
-                    </div>
+            <section class="emi-result-card" aria-live="polite">
+                {% if emi != None %}
+                    <p class="emi-result-label">ESTIMATED MONTHLY PAYMENT</p>
+                    <h2>₹{{ emi|floatformat:2 }}</h2>
+                    <p>
+                        This is an estimate based on the details you entered.
+                        It may not include fees or other charges.
+                    </p>
+                {% else %}
+                    <p class="emi-result-label">PLAN YOUR REPAYMENT</p>
+                    <h2>Your EMI will appear here</h2>
+                    <p>
+                        Enter the loan details and select “Calculate EMI”
+                        to see your estimated monthly payment.
+                    </p>
                 {% endif %}
             </section>
-        </main>
-    </div>
+        </div>
+    </main>
+
 </body>
 </html>

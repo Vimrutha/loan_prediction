@@ -4,38 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ role_title }} | Loan Assistant</title>
+    <title>Login | Loan Assistant</title>
     <link rel="stylesheet" href="{% static 'app/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/home.css' %}">
 </head>
-<body class="home-page">
-    <div class="app-layout">
-        {% include "app/sidebar.html" %}
+<body class="auth-form-page">
 
-        <main class="app-main">
-            <section class="auth-card">
-                <p class="home-kicker">SECURE ACCOUNT ACCESS</p>
-                <h1>{{ role_title }}</h1>
-                <p>Enter the username and password for this account.</p>
+    {% include "app/navbar.html" %}
 
-                <form method="post">
-                    {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit">Log in</button>
-                </form>
+    <main class="auth-form-main">
+        <section class="auth-login-card">
+            <p class="home-kicker">SECURE ACCOUNT ACCESS</p>
 
-                <p>
-                    Choose a different account type?
-                    <a href="{% url 'login' %}">Back to login options</a>
-                </p>
-
-                {% if role_title == "User Login" %}
-                    <p>
-                        Don’t have an account?
-                        <a href="{% url 'register' %}">Create an account</a>
-                    </p>
+            <h1>
+                {% if role %}
+                    {{ role|title }} Login
+                {% else %}
+                    Account Login
                 {% endif %}
-            </section>
-        </main>
-    </div>
+            </h1>
+
+            <p class="auth-login-description">
+                Enter your username and password to continue.
+            </p>
+
+            <form method="post" class="auth-login-form">
+                {% csrf_token %}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                {{ form.as_p }}
+
+                <button class="landing-button landing-button-primary" type="submit">
+                    Log in
+                </button>
+            </form>
+
+            <a class="auth-login-back" href="{% url 'login' %}">
+                Choose a different login type
+            </a>
+        </section>
+    </main>
+
 </body>
 </html>

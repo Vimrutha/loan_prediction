@@ -26,6 +26,7 @@ from reportlab.platypus import (
 from .forms import EMICalculatorForm, LoanApplicationForm
 from .ml_models.predict import predict_loan
 from .models import LoanForm
+from decimal import Decimal, ROUND_HALF_UP
 
 
 from pathlib import Path
@@ -52,7 +53,10 @@ pdfmetrics.registerFontFamily(
 @login_required
 def loan_application(request):
     loan = None
-
+    emi = None
+    total_repayment = None
+    total_interest = None
+    
     if request.method == "POST":
         form = LoanApplicationForm(request.POST)
 
@@ -63,6 +67,27 @@ def loan_application(request):
             prediction = predict_loan(loan)
             loan.result = prediction["result"]
             loan.probability = prediction["probability"]
+            if loan.result == "Approved" and loan.annual_interest_rate is not None:
+                principal = Decimal(str(loan.loan_amount))
+                annual_rate = loan.annual_interest_rate
+                tenure_months = loan.loan_term_months
+                monthly_rate = annual_rate / Decimal("1200")
+
+                if monthly_rate == 0:
+                    emi = principal / Decimal(tenure_months)
+                else:
+                    factor = (Decimal("1") + monthly_rate) ** tenure_months
+                    emi = principal * monthly_rate * factor / (factor - 1)
+
+                emi = emi.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                total_repayment = (
+                    emi * Decimal(tenure_months)
+                ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+                total_interest = (
+                    total_repayment - principal
+                ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                                
             loan.save()
 
             form = LoanApplicationForm()
@@ -72,7 +97,7 @@ def loan_application(request):
     return render(
         request,
         "app/loan_form.html",
-        {"form": form, "loan": loan},
+        {"form": form, "loan": loan, "emi": emi, "total_repayment": total_repayment, "total_interest": total_interest},
     )
 
 
@@ -103,7 +128,21 @@ def emi_calculator(request):
 
 
 def home(request):
-    return render(request, "app/home.html")
+    context = {}
+
+    if request.user.is_authenticated and not request.user.is_staff:
+        applications = LoanForm.objects.filter(
+            user=request.user
+        ).order_by("-created_at")
+
+        context = {
+            "total_applications": applications.count(),
+            "approved_count": applications.filter(result="Approved").count(),
+            "pending_count": applications.filter(result="Pending").count(),
+            "latest_application": applications.first(),
+        }
+
+    return render(request, "app/home.html", context)
 
 
 def login_options(request):
@@ -291,6 +330,40 @@ def download_application_summary(request, application_id):
         ("Property area", application.property_area),
     ]
 
+    emi_details = []
+
+    if (
+        application.result == "Approved"
+        and application.annual_interest_rate is not None
+    ):
+        principal = Decimal(str(application.loan_amount))
+        annual_rate = application.annual_interest_rate
+        tenure_months = application.loan_term_months
+        monthly_rate = annual_rate / Decimal("1200")
+
+        if monthly_rate == 0:
+            emi = principal / Decimal(tenure_months)
+        else:
+            factor = (Decimal("1") + monthly_rate) ** tenure_months
+            emi = principal * monthly_rate * factor / (factor - 1)
+
+        emi = emi.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+        total_repayment = (
+            emi * Decimal(tenure_months)
+        ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+        total_interest = (
+            total_repayment - principal
+        ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+        emi_details = [
+            ("Estimated annual interest rate", f"{annual_rate:.2f}%"),
+            ("Estimated monthly EMI", f"INR {emi:,.2f}"),
+            ("Estimated total interest", f"INR {total_interest:,.2f}"),
+            ("Estimated total repayment", f"INR {total_repayment:,.2f}"),
+        ]
+
     table_data = [
         [
             Paragraph("<b>Detail</b>", styles["BodyText"]),
@@ -320,6 +393,22 @@ def download_application_summary(request, application_id):
     )
 
     story.append(details_table)
+
+    if emi_details:
+        story.extend([
+            Spacer(1, 18),
+            Paragraph("Repayment estimate", styles["Heading2"]),
+        ])
+
+        for index, (label, value) in enumerate(emi_details, start=1):
+            story.append(
+                Paragraph(
+                    f"<b>{escape(str(label))}:</b> {escape(str(value))}",
+                    styles["BodyText"],
+                    bulletText=f"{index}.",
+                )
+            )
+            story.append(Spacer(1, 6))
 
     if application.reason_for_rejection:
         story.extend([

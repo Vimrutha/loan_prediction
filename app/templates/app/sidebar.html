@@ -44,11 +44,6 @@
                 {% csrf_token %}
                 <button class="sidebar-logout" type="submit">Log out</button>
             </form>
-        {% else %}
-            <a class="sidebar-login" href="{% url 'login' %}">Log in</a>
-            <a class="sidebar-register" href="{% url 'register' %}">
-                Create account
-            </a>
         {% endif %}
     </div>
 </aside>

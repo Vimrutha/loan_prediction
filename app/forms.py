@@ -3,6 +3,16 @@ from .models import LoanForm
 
 
 class LoanApplicationForm(forms.ModelForm):
+    annual_interest_rate = forms.DecimalField(
+    label="Estimated annual interest rate (%)",
+    min_value=0,
+    max_value=100,
+    max_digits=5,
+    decimal_places=2,
+    initial=10,
+    help_text="Used only to estimate EMI; it does not affect eligibility.",
+)
+    
     class Meta:
         model = LoanForm
         fields = [
@@ -15,6 +25,7 @@ class LoanApplicationForm(forms.ModelForm):
             "coapplicant_income",
             "loan_amount",
             "loan_term_months",
+            "annual_interest_rate",
             "credit_history",
             "property_area",
         ]
@@ -24,6 +35,7 @@ class LoanApplicationForm(forms.ModelForm):
             "coapplicant_income": forms.NumberInput(attrs={"min": "0"}),
             "loan_amount": forms.NumberInput(attrs={"min": "0"}),
             "loan_term_months": forms.NumberInput(attrs={"min": "1"}),
+            
         }
         
         

@@ -1,17 +1,49 @@
-<nav class="site-navbar" aria-label="Main navigation">
-    <a class="navbar-brand" href="{% url 'home' %}">
-        <span class="brand-mark">L</span>
-        <span class="brand-name">
-            Loan Assistant
-            <small>Finance portal</small>
-        </span>
+<nav class="landing-navbar" aria-label="Main navigation">
+    <a class="landing-brand" href="{% url 'home' %}">
+        <span class="landing-brand-mark">L</span>
+        <span>Loan Assistant</span>
     </a>
 
-    <div class="navbar-links">
+    <div class="landing-nav-links">
         <a href="{% url 'home' %}">Home</a>
 
+        {% if not user.is_staff %}
+            <a href="{% url 'loan-application' %}">Loan Application</a>
+        {% endif %}
+
+        <a href="{% url 'emi-calculator' %}">EMI Calculator</a>
+
         {% if user.is_authenticated %}
-            <span class="navbar-user">Hello, {{ user.username }}</span>
+            {% if user.is_staff %}
+                <a href="{% url 'staff-dashboard' %}">Staff Dashboard</a>
+            {% else %}
+                <a href="{% url 'profile' %}">My Profile</a>
+            {% endif %}
+
+            {% if user.is_superuser %}
+                <a href="{% url 'admin:index' %}">Admin</a>
+            {% endif %}
+
+            <span class="landing-username">Hello, {{ user.username }}</span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="landing-button landing-button-outline" type="submit">
+                    Log out
+                </button>
+            </form>
+        {% else %}
+            {% if not login_options_page %}
+                <a class="landing-button landing-button-outline"
+                   href="{% url 'login' %}">
+                    Log in
+                </a>
+            {% endif %}
+
+            <a class="landing-button landing-button-primary"
+               href="{% url 'register' %}">
+                Create account
+            </a>
         {% endif %}
     </div>
 </nav>

@@ -4,50 +4,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Assistant</title>
+    <title>Home | Loan Assistant</title>
     <link rel="stylesheet" href="{% static 'app/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/home.css' %}">
 </head>
-<body class="home-page">
-    <div class="app-layout">
-        {% include "app/sidebar.html" %}
+<body class="home-page landing-page">
 
-        <div class="app-main">
-            <header class="home-header">
-                <p class="home-kicker">LOAN APPLICATION PORTAL</p>
-                <h1>Welcome to Loan Assistant</h1>
-                <p>Check an eligibility estimate or calculate your monthly EMI.</p>
-            </header>
+    {% include "app/navbar.html" %}
+    <main class="landing-main">
+        <section class="landing-hero">
+            <div class="landing-hero-content">
+                <p class="landing-eyebrow">LOAN ASSISTANT</p>
 
-            <main class="home-content">
-                <section class="home-cards">
-                    <a class="home-card" href="{% url 'loan-application' %}">
-                        <span class="home-icon">📄</span>
-                        <h2>Loan Application</h2>
-                        <p>
-                            Enter applicant and loan details to receive a
-                            model estimate.
-                        </p>
-                        <span class="home-card-link">Start application →</span>
-                    </a>
+                <h1>Your next milestone begins with a clear plan.</h1>
 
-                    <a class="home-card" href="{% url 'emi-calculator' %}">
-                        <span class="home-icon">🧮</span>
-                        <h2>EMI Calculator</h2>
-                        <p>
-                            Estimate the monthly payment using principal,
-                            interest rate, and tenure.
-                        </p>
-                        <span class="home-card-link">Calculate EMI →</span>
-                    </a>
-                </section>
-
-                <p class="home-note">
-                    Loan eligibility results are model estimates, not a bank’s
-                    final decision. EMI results are estimates and may not
-                    include fees or other charges.
+                <p class="landing-description">
+                    Explore a model-based loan eligibility estimate and plan
+                    your monthly repayments with confidence.
                 </p>
-            </main>
-        </div>
-    </div>
+
+                <div class="landing-hero-actions">
+                    {% if user.is_authenticated %}
+                        {% if user.is_staff %}
+                            <a class="landing-button landing-button-primary"
+                               href="{% url 'staff-dashboard' %}">
+                                Open Staff Dashboard
+                            </a>
+                        {% else %}
+                            <a class="landing-button landing-button-primary"
+                               href="{% url 'loan-application' %}">
+                                Check loan eligibility
+                            </a>
+                            <a class="landing-button landing-button-light"
+                               href="{% url 'emi-calculator' %}">
+                                Calculate EMI
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a class="landing-button landing-button-primary"
+                           href="{% url 'register' %}">
+                            Get started
+                        </a>
+                        <a class="landing-button landing-button-light"
+                           href="{% url 'login' %}">
+                            Log in
+                        </a>
+                    {% endif %}
+                </div>
+
+                <p class="landing-disclaimer">
+                    Eligibility results are estimates, not a bank’s final decision.
+                </p>
+            </div>
+        </section>
+
+        <section class="landing-benefits" aria-label="Loan Assistant features">
+            <article>
+                <h2>Eligibility estimate</h2>
+                <p>Review a model-based estimate using your application details.</p>
+            </article>
+
+            <article>
+                <h2>Monthly EMI planning</h2>
+                <p>Explore estimated monthly repayments for a loan scenario.</p>
+            </article>
+
+            <article>
+                <h2>Application records</h2>
+                <p>Keep your submitted application summaries together.</p>
+            </article>
+        </section>
+    </main>
+
 </body>
 </html>

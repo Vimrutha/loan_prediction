@@ -6,65 +6,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loan Application | Loan Assistant</title>
     <link rel="stylesheet" href="{% static 'app/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/home.css' %}">
 </head>
 <body class="app-page">
-    <div class="app-layout">
-        {% include "app/sidebar.html" %}
+    {% include "app/navbar.html" %}
 
-        <div class="app-main">
-            {% include "app/navbar.html" %}
+    <div class="app-main">
+        <main class="page-content">
+            <header class="page-header">
+                <p class="home-kicker">LOAN SERVICES</p>
+                <h1>Loan Application</h1>
+                <p>Enter your details to receive a model-based eligibility estimate.</p>
+            </header>
 
-            <main class="page-content">
-                <header class="page-header">
-                    <p class="home-kicker">LOAN SERVICES</p>
-                    <h1>Loan Application</h1>
-                    <p>Enter your details to receive a model-based eligibility estimate.</p>
-                </header>
-
-                {% if loan %}
-                    <section class="prediction-card">
-                        <div class="prediction-heading">
-                            <div>
-                                <p class="home-kicker">APPLICATION RESULT</p>
-                                <h2>{{ loan.result }}</h2>
-                            </div>
-                            <span class="status-pill status-{{ loan.result|lower }}">
-                                {{ loan.result }}
-                            </span>
+            {% if loan %}
+                <section class="prediction-card">
+                    <div class="prediction-heading">
+                        <div>
+                            <p class="home-kicker">APPLICATION RESULT</p>
+                            <h2>{{ loan.result }}</h2>
                         </div>
 
-                        <p>
-                            Eligibility estimate:
-                            <strong>{{ loan.probability|floatformat:2 }}%</strong>
-                        </p>
+                        <span class="status-pill status-{{ loan.result|slugify }}">
+                            {{ loan.result }}
+                        </span>
+                    </div>
 
-                        {% if loan.reason_for_rejection %}
-                            <h3>Reason</h3>
-                            <div class="reason-box">
-                                <p>{{ loan.reason_for_rejection|linebreaksbr }}</p>
+                    <p>
+                        Eligibility estimate:
+                        <strong>{{ loan.probability|floatformat:2 }}%</strong>
+                    </p>
+
+                    {% if loan.result == "Approved" %}
+                        {% if emi %}
+                            <div class="approved-emi-summary">
+                                <p>Estimated monthly EMI</p>
+                                <strong>₹{{ emi|floatformat:2 }}</strong>
+                                <p>
+                                    Based on an annual interest rate of
+                                    {{ loan.annual_interest_rate|floatformat:2 }}%
+                                    over {{ loan.loan_term_months }} months.
+                                </p>
+                            </div>
+                            <div class="emi-breakdown">
+                                <p>
+                                    <span>Total interest</span>
+                                    <strong>₹{{ total_interest|floatformat:2 }}</strong>
+                                </p>
+                                <p>
+                                    <span>Total repayment</span>
+                                    <strong>₹{{ total_repayment|floatformat:2 }}</strong>
+                                </p>
                             </div>
                         {% endif %}
+                    {% endif %}
 
-                        {% if loan.genai_recommendations %}
-                            <h3>Recommendations</h3>
-                            <div class="reason-box">
-                                <p>{{ loan.genai_recommendations|linebreaks }}</p>
-                            </div>
-                        {% endif %}
-                    </section>
-                {% endif %}
+                    {% if loan.reason_for_rejection %}
+                        <h3>Reason</h3>
+                        <div class="reason-box">
+                            <p>{{ loan.reason_for_rejection|linebreaksbr }}</p>
+                        </div>
+                    {% endif %}
 
-                <section class="form-card">
-                    <h2>Applicant details</h2>
-
-                    <form method="post" class="application-form">
-                        {% csrf_token %}
-                        {{ form.as_p }}
-                        <button type="submit">Submit application</button>
-                    </form>
+                    {% if loan.genai_recommendations %}
+                        <h3>Recommendations</h3>
+                        <div class="reason-box">
+                            <p>{{ loan.genai_recommendations|linebreaks }}</p>
+                        </div>
+                    {% endif %}
                 </section>
-            </main>
-        </div>
+            {% endif %}
+
+            <section class="form-card">
+                <h2>Applicant details</h2>
+
+                <form method="post" class="application-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Submit application</button>
+                </form>
+            </section>
+        </main>
     </div>
 </body>
 </html>

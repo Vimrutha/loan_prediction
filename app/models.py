@@ -66,6 +66,14 @@ class LoanForm(models.Model):
     coapplicant_income = models.FloatField(default=0)
     loan_amount = models.FloatField()
     loan_term_months = models.IntegerField()
+    
+    annual_interest_rate = models.DecimalField(
+    max_digits=5,
+    decimal_places=2,
+    null=True,
+    blank=True,
+    )
+    
     credit_history = models.IntegerField(choices=CREDIT_HISTORY_CHOICES)
     property_area = models.CharField(max_length=20, choices=PROPERTY_AREA_CHOICES)
 

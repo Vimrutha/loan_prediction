@@ -1,0 +1,151 @@
+html,
+body.emi-page {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body.emi-page {
+    min-height: 100vh;
+    background: #f2f6fa;
+    color: #173b59;
+}
+
+/* Full-width navbar */
+body.emi-page .landing-navbar {
+    display: flex;
+    width: 100%;
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0;
+    padding: 12px clamp(20px, 5vw, 76px);
+    border: 0;
+    border-radius: 0;
+    background: #10283d;
+}
+
+body.emi-page .landing-brand {
+    flex-shrink: 0;
+}
+
+body.emi-page .landing-nav-links {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    min-width: 0;
+}
+
+body.emi-page .landing-nav-links form {
+    margin: 0;
+}
+
+/* Calculator content */
+body.emi-page .emi-main {
+    width: min(1120px, calc(100% - 48px));
+    max-width: none;
+    margin: 0 auto;
+    padding: 48px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.emi-page .emi-page-header {
+    margin-bottom: 28px;
+}
+
+body.emi-page .emi-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: start;
+    gap: 24px;
+}
+
+body.emi-page .emi-form-card,
+body.emi-page .emi-result-card {
+    box-sizing: border-box;
+    padding: 28px;
+    border: 1px solid #dce5eb;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(26, 54, 76, 0.07);
+}
+
+body.emi-page .emi-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+body.emi-page .emi-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+}
+
+body.emi-page .emi-form label {
+    color: #344e63;
+    font-weight: 600;
+}
+
+body.emi-page .emi-form input,
+body.emi-page .emi-form select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cbd8e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #173b59;
+    font: inherit;
+}
+
+body.emi-page .emi-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+body.emi-page .emi-result-card {
+    background: #e9f4f5;
+}
+
+@media (max-width: 850px) {
+    body.emi-page .landing-navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.emi-page .landing-nav-links {
+        justify-content: flex-start;
+    }
+
+    body.emi-page .emi-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    body.emi-page .emi-main {
+        width: calc(100% - 32px);
+        padding: 32px 0;
+    }
+
+    body.emi-page .emi-form {
+        grid-template-columns: 1fr;
+    }
+
+    body.emi-page .emi-form button {
+        grid-column: auto;
+        width: 100%;
+    }
+}
