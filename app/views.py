@@ -462,51 +462,51 @@ def download_application_summary(request, application_id):
 
     return response
 
-import hmac
-import os
+# import hmac
+# import os
 
-from django.contrib.auth import get_user_model
-from django.http import HttpResponse, HttpResponseForbidden
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+# from django.contrib.auth import get_user_model
+# from django.http import HttpResponse, HttpResponseForbidden
+# from django.views.decorators.csrf import csrf_exempt
+# from django.views.decorators.http import require_POST
 
 
-@csrf_exempt
-@require_POST
-def temporary_create_superuser(request):
-    # Keep this disabled except for the brief period you need it.
-    if os.environ.get("ENABLE_BOOTSTRAP_ADMIN") != "1":
-        return HttpResponseForbidden("Disabled")
+# @csrf_exempt
+# @require_POST
+# def temporary_create_superuser(request):
+#     # Keep this disabled except for the brief period you need it.
+#     if os.environ.get("ENABLE_BOOTSTRAP_ADMIN") != "1":
+#         return HttpResponseForbidden("Disabled")
     
-    # supplied_token = request.POST.get("bootstrap_token", "")
-    # expected_token = os.environ.get("ADMIN_BOOTSTRAP_TOKEN", "")
+#     # supplied_token = request.POST.get("bootstrap_token", "")
+#     # expected_token = os.environ.get("ADMIN_BOOTSTRAP_TOKEN", "")
 
-    # if not expected_token or not hmac.compare_digest(supplied_token, expected_token):
-    #     return HttpResponseForbidden("Forbidden")
-
-    
-    
+#     # if not expected_token or not hmac.compare_digest(supplied_token, expected_token):
+#     #     return HttpResponseForbidden("Forbidden")
 
     
-    if request.method == "POST":
-    # username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "")
-        username = "Vimu"
-    # email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "")
-        email = "vimrutha7105@gmail.com"
-    # password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
-        password = "Vimu@1907"
+    
 
-    if not username or not password:
-        return HttpResponse("Missing username or password environment variable.", status=500)
+    
+#     if request.method == "POST":
+#     # username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "")
+#         username = "Vimu"
+#     # email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "")
+#         email = "vimrutha7105@gmail.com"
+#     # password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
+#         password = "Vimu@1907"
 
-    User = get_user_model()
+#     if not username or not password:
+#         return HttpResponse("Missing username or password environment variable.", status=500)
 
-    if User.objects.filter(username=username).exists():
-        return HttpResponse("That username already exists; no changes made.", status=409)
+#     User = get_user_model()
 
-    User.objects.create_superuser(
-        username=username,
-        email=email,
-        password=password,
-    )
-    return HttpResponse("Superuser created.")
+#     if User.objects.filter(username=username).exists():
+#         return HttpResponse("That username already exists; no changes made.", status=409)
+
+#     User.objects.create_superuser(
+#         username=username,
+#         email=email,
+#         password=password,
+#     )
+#     return HttpResponse("Superuser created.")
