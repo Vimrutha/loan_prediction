@@ -31,9 +31,5 @@ urlpatterns = [
         views.download_application_summary,
         name="download-application-summary",
     ),
-     path(
-        "temporary-admin-setup/",
-        views.temporary_create_superuser,
-        name="temporary-admin-setup",
-    ),
+   
 ]
