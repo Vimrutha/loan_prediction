@@ -1,0 +1,17 @@
+<h1>Create superuser</h1>
+
+{% if error %}<p>{{ error }}</p>{% endif %}
+{% if success %}<p>{{ success }}</p>{% endif %}
+
+{% if not success %}
+<form method="post" >
+    {% csrf_token %}
+    <input type="hidden" name="bootstrap_token" value="{{ token }}">
+
+    <label>Username <input name="username" required></label><br>
+    <label>Email <input name="email" type="email"></label><br>
+    <label>Password <input name="password" type="password" required></label><br>
+
+    <button type="submit">Create superuser</button>
+</form>
+{% endif %}
