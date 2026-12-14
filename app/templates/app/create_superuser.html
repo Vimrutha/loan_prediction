@@ -6,7 +6,7 @@
 {% if not success %}
 <form method="post" >
     {% csrf_token %}
-    <input type="hidden" name="bootstrap_token" value="{{ token }}">
+
 
     <label>Username <input name="username" required></label><br>
     <label>Email <input name="email" type="email"></label><br>

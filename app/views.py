@@ -471,8 +471,9 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 
-@csrf_exempt
-@require_POST
+
+
+
 def temporary_create_superuser(request):
     # Keep this disabled except for the brief period you need it.
     if os.environ.get("ENABLE_BOOTSTRAP_ADMIN") != "1":
@@ -490,11 +491,11 @@ def temporary_create_superuser(request):
     
     if request.method == "POST":
     # username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "")
-        username = "Vimu"
+        username = request.POST.get("username")
     # email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "")
-        email = "vimrutha7105@gmail.com"
+        email = request.POST.get("email")
     # password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
-        password = "Vimu@1907"
+        password = request.POST.get("password")
 
         if not username or not password:
             return HttpResponse("Missing username or password environment variable.", status=500)
@@ -511,4 +512,4 @@ def temporary_create_superuser(request):
         )
         return HttpResponse("Superuser created.")
     else:
-        return render(request,"create_superuser.html")
+        return render(request,"app/create_superuser.html")
