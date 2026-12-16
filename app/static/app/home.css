@@ -509,3 +509,56 @@ body.auth-form-page {
         grid-template-columns: 1fr;
     }
 }
+
+body.login-options-body {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(238, 242, 247, 0.78),
+            rgba(238, 242, 247, 0.84)
+        ),
+        url("login-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+body.role-credential-page {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(238, 242, 247, 0.72),
+            rgba(238, 242, 247, 0.80)
+        ),
+        url("credential-login.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+body.emi-page {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(248, 249, 239, 0.76),
+            rgba(248, 249, 239, 0.84)
+        ),
+        url("emi-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+body.emi-page .emi-main {
+    background-image:
+        linear-gradient(
+            rgba(248, 249, 239, 0.76),
+            rgba(248, 249, 239, 0.84)
+        ),
+        url("emi-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}

@@ -1,0 +1,12 @@
+ body.emi-page,
+body.emi-page .emi-main {
+    background-image:
+        linear-gradient(
+            rgba(248, 249, 239, 0.68),
+            rgba(248, 249, 239, 0.76)
+        ),
+        url("emi-background.jpg") !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}

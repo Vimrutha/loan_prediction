@@ -2052,3 +2052,17 @@ body.app-page {
 body.home-page .home-guest-visual {
     background: #ff0000 !important;
 }
+
+
+body.login-options-page {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(238, 242, 247, 0.78),
+            rgba(238, 242, 247, 0.84)
+        ),
+        url("login-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
