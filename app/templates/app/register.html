@@ -8,10 +8,18 @@
     <link rel="stylesheet" href="{% static 'app/style.css' %}">
     <link rel="stylesheet" href="{% static 'app/home.css' %}">
 </head>
-<body class="auth-page">
+<body class="auth-page register-page">
     {% include "app/navbar.html" %}
 
-    <main class="auth-shell">
+    <main class="auth-shell auth-register-shell">
+        <aside class="auth-register-visual">
+            <div class="auth-register-visual-copy">
+                <p class="auth-eyebrow">LOAN ASSISTANT</p>
+                <h2>A clearer start to your loan journey.</h2>
+                <p>Create an account to apply and keep your loan information in one place.</p>
+            </div>
+        </aside>
+
         <section class="auth-card">
             <p class="auth-eyebrow">GET STARTED</p>
             <h1>Create your account</h1>
@@ -27,7 +35,6 @@
                         <label for="{{ field.id_for_label }}">
                             {{ field.label }}
                         </label>
-
                         {{ field }}
 
                         {% for error in field.errors %}

@@ -562,3 +562,87 @@ body.emi-page .emi-main {
     background-repeat: no-repeat;
     background-size: cover;
 }
+
+body.register-page .auth-shell.auth-register-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(1080px, calc(100% - 48px));
+    margin: 40px auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dce5ed;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 20px 55px rgba(22, 50, 74, 0.14);
+}
+
+.auth-register-visual {
+    display: flex;
+    align-items: flex-end;
+    min-height: 620px;
+    padding: 42px;
+    color: #ffffff;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(13, 42, 64, 0.08),
+            rgba(13, 42, 64, 0.78)
+        ),
+        url("register-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.auth-register-visual-copy h2 {
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.15;
+}
+
+.auth-register-visual-copy > p:last-child {
+    max-width: 380px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.6;
+}
+
+body.register-page .auth-register-shell .auth-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 760px) {
+    body.register-page .auth-shell.auth-register-shell {
+        grid-template-columns: 1fr;
+        width: min(560px, calc(100% - 32px));
+        margin: 24px auto;
+    }
+
+    .auth-register-visual {
+        min-height: 240px;
+        padding: 28px;
+    }
+
+    body.register-page .auth-register-shell .auth-card {
+        padding: 32px 24px;
+    }
+}
+
+
+body.register-page .auth-shell.auth-register-shell {
+    width: min(1080px, calc(100% - 48px));
+    max-width: 1080px;
+}
+
+@media (max-width: 760px) {
+    body.register-page .auth-shell.auth-register-shell {
+        width: min(560px, calc(100% - 32px));
+        max-width: 560px;
+    }
+}
